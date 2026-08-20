@@ -1,5 +1,9 @@
 # Webhook Verification Playground
 
+See also: [JOURNAL.md](JOURNAL.md) (the learning process behind this
+prototype) and [BLOCKERS.md](BLOCKERS.md) (environment issues hit along
+the way and how they were resolved).
+
 ## Purpose
 
 This is a **learning prototype**, built as part of a 5-day industry working
