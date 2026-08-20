@@ -87,7 +87,7 @@ export function PlaygroundPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-gradient-to-b from-indigo-50/40 via-slate-50 to-slate-50">
       <Header />
 
       <main className="mx-auto max-w-6xl px-6 py-8">

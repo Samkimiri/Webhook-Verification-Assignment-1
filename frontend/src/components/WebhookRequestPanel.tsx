@@ -39,8 +39,9 @@ export function WebhookRequestPanel({
   const [showSecret, setShowSecret] = useState(false);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+    <section className="rounded-xl border border-slate-200 border-t-4 border-t-indigo-500 bg-white p-6 shadow-sm">
+      <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-indigo-700">
+        <span className="h-2 w-2 rounded-full bg-indigo-500" />
         Webhook Request
       </h2>
 
@@ -55,7 +56,7 @@ export function WebhookRequestPanel({
           onChange={(e) => onPayloadChange(e.target.value)}
           rows={9}
           spellCheck={false}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800 shadow-inner focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+          className="mt-1.5 w-full rounded-lg border border-slate-300 border-l-4 border-l-indigo-300 bg-indigo-50/30 p-3 font-mono text-sm text-slate-800 shadow-inner focus:border-l-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
         />
         {!jsonCheck.valid && (
           <p className="mt-1.5 text-sm text-red-600">{jsonCheck.error}</p>
@@ -110,7 +111,7 @@ export function WebhookRequestPanel({
           type="button"
           onClick={onGenerateSignature}
           disabled={isGenerating || !jsonCheck.valid || secret.length === 0}
-          className="mt-2 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-800 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isGenerating ? "Generating…" : "Generate Valid Signature"}
         </button>
@@ -120,7 +121,7 @@ export function WebhookRequestPanel({
         type="button"
         onClick={onVerify}
         disabled={isVerifying}
-        className="mt-6 w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 w-full rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-indigo-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isVerifying ? "Verifying…" : "Verify Webhook"}
       </button>
