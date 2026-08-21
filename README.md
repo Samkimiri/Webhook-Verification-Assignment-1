@@ -62,6 +62,9 @@ WEBHOOK/
       services/                 webhookApi.ts — fetch calls to the backend
       utils/                    JSON validation, quick-test-scenario data
       types/
+    api/                      Vercel serverless functions (deployment only)
+      webhooks/                 verify.ts, generate-signature.ts
+      _lib/                     signatureService.ts, validation.ts — mirrors server/src
 ```
 
 ### Where each concept lives
@@ -137,6 +140,32 @@ Backend tests cover:
    because the signature no longer matches the (now different) payload.
 6. Use the **Quick Test Scenarios** buttons to load pre-built valid/invalid
    examples instantly.
+
+## Deployment
+
+The app deploys to [Vercel](https://vercel.com) as a single project:
+
+- **Root Directory**: `frontend` (Vercel auto-detects the Vite framework —
+  no build command override needed).
+- **Frontend**: built as a static site (`vite build`).
+- **Backend**: `frontend/api/webhooks/verify.ts` and
+  `generate-signature.ts` deploy as Vercel serverless functions, served at
+  the same `/api/webhooks/...` paths the Express server uses locally — the
+  frontend's `fetch` calls don't need to change between dev and prod.
+
+The `server/` Express app is **only used for local development** (it's
+what `frontend`'s Vite dev-server proxy points to). It is not part of the
+deployed site — deploying it as a second, always-on process wasn't
+necessary for two stateless HMAC endpoints, and Vercel isn't built to run
+a long-lived Express process anyway. `frontend/api/_lib/` intentionally
+duplicates the small verification/validation logic from `server/src/`
+rather than importing across that boundary, so the deployed function has
+no dependency outside the `frontend/` project root. Keep both copies in
+sync if you change the verification logic.
+
+To deploy: push to GitHub, then in Vercel choose **Add New Project →
+Import** this repo, and set **Root Directory** to `frontend` when
+prompted. No environment variables are required.
 
 ## Learning notes
 

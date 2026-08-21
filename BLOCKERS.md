@@ -78,3 +78,19 @@ scoped to just this one repo with Contents: Read/write, supplied directly
 via `git credential approve`. First token generated still got a 403 even
 after its permissions were edited (likely needed a fresh token rather
 than an edit to take effect); generating a brand-new token resolved it.
+
+## 7. `@vercel/node`'s own dependency tree carries known CVEs
+
+**Symptom:** Adding `@vercel/node` (needed for typed serverless functions,
+for the Vercel deployment) brought in `npm audit` findings up to critical
+severity — `tar`, `undici`, `ajv`, `path-to-regexp`, transitively via
+`@vercel/static-config` and `@vercel/nft`.
+
+**Resolution:** Bumped to the latest `@vercel/node@^5.10.2`, which cleared
+the critical `tar` issue and most others. An `overrides` entry pinned the
+nested `tsx`/`esbuild` copy it pulled in to a patched version too. What's
+left (`ajv`/`path-to-regexp`/`undici` inside `@vercel/static-config`) is
+Vercel's own unresolved transitive dependency on the latest available
+release — nothing to fix from this project's side without breaking
+`@vercel/node` itself. It's build-tooling only: none of it ships to the
+deployed function or the browser.

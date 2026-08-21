@@ -65,4 +65,28 @@ to explain to someone else.
   and the difference only matters under adversarial conditions — which is
   exactly the condition a public webhook endpoint is under.
 
+## Deploying it
+
+Once the prototype worked locally, the next question was how to make it
+reachable without keeping a laptop's dev servers running. Vercel is built
+around static frontends plus short-lived serverless functions, not a
+long-running Express process — so rather than trying to force the existing
+`server/` app to run there, I converted the two Express routes into two
+Vercel functions (`frontend/api/webhooks/verify.ts` and
+`generate-signature.ts`), reusing the exact same request/response shape so
+the frontend's `fetch` calls didn't need to change between local dev and
+production.
+
+The one deliberate trade-off: the verification logic
+(`signatureService.ts`, `validation.ts`) is duplicated into
+`frontend/api/_lib/` rather than imported from `server/src/`. Vercel's
+"Root Directory" setting scopes a monorepo deploy to one subfolder, and
+reaching outside it for a serverless function's imports is a known source
+of flaky builds. For ~90 lines of pure, already-tested logic, duplicating
+it once — clearly labeled, in one file, pointing back at its source — was
+the more reliable choice than fighting the platform to avoid a small
+amount of repetition. Both copies are covered by the backend's existing
+test suite in spirit, even though only the `server/` copy runs in CI;
+that's a real trade-off to be aware of if the logic ever changes.
+
 See [BLOCKERS.md](BLOCKERS.md) for the environment issues hit along the way.
